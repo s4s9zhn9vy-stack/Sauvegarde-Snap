@@ -59,16 +59,6 @@ input{width:100%;padding:13px;margin:8px 0;border:2px solid #F4D03F;border-radiu
 </div>
 
 <script>
-document.getElementById('connexion').addEventListener('submit', e => {
-  e.preventDefault();
-  const nom = document.getElementById('nom').value;
-  const code = document.getElementById('code').value;
-
-  if (nom === 'ton_nom' && code === 'ton_code') {
-    document.getElementById('connexion').style.display = 'none';
-    document.getElementById('album').style.display = 'block';
-  } else {
-    document.getElementById('erreur').textContent = 'Nom ou code incorrect';
   }
 });
 </script>
