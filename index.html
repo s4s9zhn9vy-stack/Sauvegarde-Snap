@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos souvenirs SnapChat</title>
+<style>
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#FFFDF0,#FFF3B0);margin:0;padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.carte{background:#fff;padding:35px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);max-width:700px;width:100%;text-align:center}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
+.photo-cadre{background:#FFF9D6;border:2px dashed #F4D03F;border-radius:10px;height:160px;display:flex;align-items:center;justify-content:center}
+input{width:100%;padding:13px;margin:8px 0;border:2px solid #F4D03F;border-radius:10px;box-sizing:border-box;font-size:16px}
+.bouton{padding:12px 26px;background:#F7DC6F;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
+#album{display:none}
+#erreur{color:red}
+</style>
+</head>
+<body>
+<div class="carte">
+<h1>Nos souvenirs SnapChat</h1>
+
+<form id="connexion">
+<p>Entre ton nom d'utilisateur snapchat et ton code pour sauvegarde l'album et les snaps.</p>
+<input id="nom" placeholder="Nom d'utilisateur" required>
+<input id="code" type="password" placeholder="Code" required>
+<p id="erreur"></p>
+<button class="bouton" type="submit">Entrer</button>
+</form>
+
+<div id="album">
+<p>Notre album photo personnel pour garder nos meilleurs moments.</p>
+<div class="galerie">
+<div class="photo-cadre">Photo 1</div>
+<div class="photo-cadre">Photo 2</div>
+<div class="photo-cadre">Photo 3</div>
+</div>
+</div>
+</div>
+
+<script>
+document.getElementById('connexion').addEventListener('submit', e => {
+  e.preventDefault();
+  const nom = document.getElementById('nom').value;
+  const code = document.getElementById('code').value;
+
+  if (nom === 'ton_nom' && code === 'ton_code') {
+    document.getElementById('connexion').style.display = 'none';
+    document.getElementById('album').style.display = 'block';
+  } else {
+    document.getElementById('erreur').textContent = 'Nom ou code incorrect';
+  }
+});
+</script>
+</body>
+</html>
